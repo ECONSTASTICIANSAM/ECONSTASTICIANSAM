@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECONSTASTICIAN SAM — Data. Economics. Decisions.</title>
+  <meta name="description" content="ECONSTASTICIAN SAM is an applied econometrics and statistical consultancy helping Kenyan, East African, and global enterprises turn operational data into defensible economic decisions." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            execNavy: {
+              950: '#060E1A',
+              900: '#0B192C',
+              800: '#132743',
+              700: '#1E3A5F',
+            },
+            alabaster: '#FAF9F6',
+            execAmber: {
+              700: '#B45309',
+              600: '#D97706',
+              500: '#F59E0B',
+              50: '#FFFBEB',
+            },
+            execEmerald: {
+              700: '#047857',
+              600: '#059669',
+              500: '#10B981',
+              50: '#ECFDF5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #0B192C;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .watermark-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .case-panel { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body class="font-sans bg-alabaster text-execNavy-900 selection:bg-execAmber-600 selection:text-white">
+
+  <!-- Toast Notification Banner (No alert() calls) -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-execNavy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-execNavy-700 flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-execEmerald-500 animate-pulse"></span>
+      <span id="toastText" class="text-sm font-medium">Action completed</span>
+    </div>
+  </div>
+
+  <!-- 1. STICKY EXECUTIVE NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-execNavy-900 text-white flex items-center justify-center font-serif font-bold text-xl tracking-tight border border-execNavy-700 group-hover:border-execAmber-500 transition-colors shadow-sm">
+          ES
+        </div>
+        <div>
+          <div class="font-sans font-extrabold text-base sm:text-lg tracking-tight text-execNavy-900 leading-none">
+            ECONSTASTICIAN SAM
+          </div>
+          <div class="font-mono text-[11px] font-semibold text-execAmber-600 tracking-wider uppercase mt-1">
+            Data. Economics. Decisions.
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#approach" class="hover:text-execNavy-900 transition-colors">Approach</a>
+        <a href="#case-studies" class="hover:text-execNavy-900 transition-colors">Case Studies</a>
+        <a href="#packages" class="hover:text-execNavy-900 transition-colors">Packages</a>
+        <a href="#estimator" class="hover:text-execNavy-900 transition-colors">Scope Estimator</a>
+        <a href="#contact" class="hover:text-execNavy-900 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="#contact" onclick="triggerDirectWhatsAppQuick(event)" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-execEmerald-50 hover:bg-execEmerald-100 text-execEmerald-700 border border-execEmerald-200 transition-all">
+          <span class="w-2 h-2 rounded-full bg-execEmerald-600"></span>
+          WhatsApp Direct
+        </a>
+
+        <a href="#contact" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-execNavy-900 hover:bg-execNavy-800 text-white shadow-sm transition-all">
+          Book Consultation
+        </a>
+
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-execNavy-900 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2.5">
+      <a href="#approach" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Approach (5-Step Process)</a>
+      <a href="#case-studies" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Case Studies (Simulated Benchmarks)</a>
+      <a href="#packages" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Advisory Packages (KES / USD)</a>
+      <a href="#estimator" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Interactive Scope Estimator</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-execAmber-700 bg-execAmber-50">Contact &amp; Book Consultation</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="top" class="relative overflow-hidden bg-execNavy-900 text-white border-b border-execNavy-700">
+    <div class="absolute inset-0 watermark-grid pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Main Executive Pitch -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-execNavy-800 border border-execNavy-700 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-execAmber-500">
+            <span class="w-2 h-2 rounded-full bg-execEmerald-500"></span>
+            ECONOMETRICS &bull; APPLIED STATISTICS &bull; DECISION INTELLIGENCE
+          </div>
+
+          <h1 class="font-serif font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white">
+            Turn Business Data Into <span class="text-execAmber-500 italic">Defensible Economic Decisions.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            <strong class="text-white font-semibold">ECONSTASTICIAN SAM</strong> partners with Kenyan, East African, and global SMEs, SACCOs, agribusinesses, and NGOs to replace costly guesswork with rigorous statistical modeling—quantifying price elasticity, credit default risk, and seasonal demand volatility.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <a href="#case-studies" class="px-6 py-3.5 rounded-xl bg-execAmber-600 hover:bg-execAmber-500 text-white font-bold text-sm shadow-lg shadow-amber-950/40 transition-all">
+              Explore Case Studies
+            </a>
+            <a href="#contact" onclick="preselectPackage('Tier 1: Data Health & Diagnostic Audit')" class="px-6 py-3.5 rounded-xl bg-execNavy-800 hover:bg-execNavy-700 text-white font-semibold text-sm border border-slate-600 transition-all">
+              Request a Data Audit
+            </a>
+          </div>
+
+          <!-- Trust Metrics Bar -->
+          <div class="pt-6 border-t border-execNavy-700/90 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-execAmber-600/20 border border-execAmber-500/40 text-execAmber-500 font-mono font-bold flex items-center justify-center shrink-0">03</span>
+              <span class="font-medium text-slate-200">Core Econometric Frameworks</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-execEmerald-600/20 border border-execEmerald-500/40 text-execEmerald-500 font-mono font-bold flex items-center justify-center shrink-0">&#10003;</span>
+              <span class="font-medium text-slate-200">Transparent Simulated Benchmarks</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-bold flex items-center justify-center shrink-0">BI</span>
+              <span class="font-medium text-slate-200">Board-Ready Reporting</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Practice Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-execNavy-800/90 backdrop-blur-sm border border-execNavy-700 rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-execNavy-700 pb-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-execAmber-500">Official Advisory Practice</span>
+                <h2 class="font-sans font-extrabold text-xl text-white mt-0.5">ECONSTASTICIAN SAM</h2>
+                <p class="font-mono text-xs text-slate-400">Data. Economics. Decisions.</p>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-execEmerald-600/20 border border-execEmerald-500/40 text-execEmerald-400 font-mono text-xs font-semibold">
+                NDA PROTECTED
+              </span>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-execNavy-900 border border-execNavy-700 text-execAmber-500 font-mono font-bold text-xs flex items-center justify-center shrink-0">P&times;Q</div>
+                <div>
+                  <h3 class="font-bold text-white">Pricing &amp; Margin Elasticity</h3>
+                  <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">Identify which SKUs absorb price increases and where discounts truly grow net profit.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-execNavy-900 border border-execNavy-700 text-execEmerald-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">PAR</div>
+                <div>
+                  <h3 class="font-bold text-white">SACCO &amp; Lender Default Scoring</h3>
+                  <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">Logit credit risk scorecards calibrated on DTI ratios and mobile-money cashflow stability.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-execNavy-900 border border-execNavy-700 text-sky-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">ARIMA</div>
+                <div>
+                  <h3 class="font-bold text-white">Supply-Chain Demand Forecasting</h3>
+                  <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">SARIMAX seasonal forecasting to eliminate cold-room spoilage and peak-week stockouts.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-execNavy-700 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>Stack: R &bull; Python &bull; Stata &bull; Excel</span>
+              <span class="text-execAmber-500">Nairobi &bull; East Africa &bull; Global</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WORKING PROCESS ('HOW WE WORK' - 5-STEP ADVISORY WORKFLOW) -->
+  <section id="approach" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-3xl mb-12">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-execAmber-600">How We Work &bull; Advisory Workflow</span>
+      <h2 class="font-serif font-bold text-2xl sm:text-4xl text-execNavy-900 mt-2 tracking-tight">
+        Five Disciplined Steps From Raw Records to Boardroom Action
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
+        Every engagement led by <strong class="text-execNavy-900">ECONSTASTICIAN SAM</strong> begins with your commercial decision—not a black-box algorithm—ensuring transparent economics and practical team adoption.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <!-- Step 01 -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:border-execAmber-500/70 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-execNavy-900 text-execAmber-500 font-mono font-bold text-sm flex items-center justify-center mb-4">01</div>
+        <h3 class="font-bold text-base text-execNavy-900 mb-2">Economic Problem Framing</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Define the exact profit lever, risk threshold, or resource constraint before touching a single spreadsheet.
+        </p>
+      </div>
+
+      <!-- Step 02 -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:border-execAmber-500/70 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-execNavy-900 text-execAmber-500 font-mono font-bold text-sm flex items-center justify-center mb-4">02</div>
+        <h3 class="font-bold text-base text-execNavy-900 mb-2">Data Audit &amp; Cleaning</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Under strict NDA, extract, deduplicate, and validate POS, ERP, M-Pesa, or loan book records for statistical integrity.
+        </p>
+      </div>
+
+      <!-- Step 03 -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:border-execAmber-500/70 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-execNavy-900 text-execAmber-500 font-mono font-bold text-sm flex items-center justify-center mb-4">03</div>
+        <h3 class="font-bold text-base text-execNavy-900 mb-2">Econometric Modeling</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Estimate and diagnostic-test regression, logit, or time-series models to isolate causal drivers from noise.
+        </p>
+      </div>
+
+      <!-- Step 04 -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:border-execAmber-500/70 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-execNavy-900 text-execAmber-500 font-mono font-bold text-sm flex items-center justify-center mb-4">04</div>
+        <h3 class="font-bold text-base text-execNavy-900 mb-2">Decision Simulation</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Translate coefficients into "what-if" financial scenarios showing exact KES/USD profit or risk outcomes.
+        </p>
+      </div>
+
+      <!-- Step 05 -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:border-execEmerald-600/70 transition-all">
+        <div class="w-10 h-10 rounded-xl bg-execEmerald-600 text-white font-mono font-bold text-sm flex items-center justify-center mb-4">05</div>
+        <h3 class="font-bold text-base text-execNavy-900 mb-2">Executive Handover &amp; Training</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Deliver plug-and-play Excel/BI simulators and train your staff to run monthly updates independently.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THREE PRACTICAL PORTFOLIO CASE STUDIES (SIMULATED BENCHMARK DATASETS) -->
+  <section id="case-studies" class="bg-white border-y border-slate-200 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Ethical Transparency Banner -->
+      <div class="bg-execAmber-50 border border-execAmber-600/30 rounded-2xl p-4 sm:p-5 mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <span class="px-2.5 py-1 rounded-lg bg-execAmber-600 text-white font-mono text-[11px] font-bold uppercase tracking-wider shrink-0 mt-0.5">
+            SIMULATED BENCHMARK DATASET
+          </span>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <strong>Methodological Transparency by ECONSTASTICIAN SAM:</strong> To demonstrate rigorous econometric modeling without compromising client NDA confidentiality, all three case studies below utilize calibrated <strong>simulated benchmark datasets</strong> reflecting realistic East African commercial parameters.
+          </p>
+        </div>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-execNavy-900 bg-white px-3.5 py-2 rounded-xl border border-slate-300 shrink-0 shadow-2xs">
+          <input type="checkbox" id="expandAllCases" onchange="toggleExpandAllCases(this.checked)" class="rounded text-execAmber-600 focus:ring-execAmber-500" />
+          <span>View All 3 Simultaneously</span>
+        </label>
+      </div>
+
+      <!-- Header & Interactive Tab Switcher -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-execAmber-600">Empirical Portfolio &bull; ECONSTASTICIAN SAM</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-4xl text-execNavy-900 mt-1.5 tracking-tight">
+            Applied Econometric &amp; Statistical Case Studies
+          </h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 bg-alabaster p-1.5 rounded-2xl border border-slate-200">
+          <button onclick="switchCaseStudy(1)" id="case-tab-1" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-execNavy-900 text-white shadow-xs transition-all">
+            01. Retail Price Elasticity
+          </button>
+          <button onclick="switchCaseStudy(2)" id="case-tab-2" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-execNavy-900 transition-all">
+            02. SACCO Credit Scoring
+          </button>
+          <button onclick="switchCaseStudy(3)" id="case-tab-3" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-execNavy-900 transition-all">
+            03. Cold-Chain SARIMAX
+          </button>
+        </div>
+      </div>
+
+      <!-- CASE STUDY 01: RETAIL PRICING & PRICE ELASTICITY OPTIMIZATION -->
+      <article id="case-panel-1" class="case-panel rounded-2xl border border-slate-200 bg-alabaster overflow-hidden shadow-sm mb-8">
+        <div class="bg-execNavy-900 text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-execAmber-600/25 border border-execAmber-500/50 text-execAmber-400 font-mono text-[11px] font-bold uppercase tracking-wider">
+                SIMULATED BENCHMARK DATASET &bull; ECONSTASTICIAN SAM
+              </span>
+              <span class="font-mono text-xs text-slate-400">Sector: FMCG Retail &amp; Supermarkets (n = 1,200 SKU-Weeks)</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-white">
+              Case Study 01: Retail Pricing &amp; Price Elasticity Optimization
+            </h3>
+          </div>
+          <div class="flex items-center gap-4 bg-execNavy-800 px-4 py-3 rounded-xl border border-execNavy-700 shrink-0">
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-slate-400">Net Profit Lift</span>
+              <span class="font-mono font-bold text-2xl text-execEmerald-400">+14.8%</span>
+            </div>
+            <div class="h-8 w-px bg-execNavy-700"></div>
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-slate-400">Model Fit</span>
+              <span class="font-mono font-bold text-lg text-white">R&sup2; = 0.86</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-execAmber-700 mb-1.5">Statistical Method: Log-Log Price Elasticity Regression</h4>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                  <div class="font-mono text-xs sm:text-sm text-execNavy-900 bg-alabaster px-3 py-2 rounded-lg border border-slate-200 overflow-x-auto">
+                    log_qty<sub>it</sub> = &beta;<sub>0</sub> + &beta;<sub>1</sub>log_price<sub>it</sub> + &beta;<sub>2</sub>promo_flag<sub>it</sub> + &beta;<sub>3</sub>competitor_index<sub>it</sub> + &gamma;category_type<sub>i</sub> + &epsilon;<sub>it</sub>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Estimated across <strong>n = 1,200 simulated SKU-week observations</strong> using interaction terms between <code class="font-mono bg-slate-100 px-1 rounded">log_price</code> and <code class="font-mono bg-slate-100 px-1 rounded">category_type</code>, verified with VIF multicollinearity checks (&lt; 2.1) and Huber-White robust standard errors.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-execEmerald-50 border border-execEmerald-200 rounded-xl p-5">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-execEmerald-700 mb-1.5">Sample Findings &amp; Economic Decision</h4>
+                <p class="text-sm text-slate-800 leading-relaxed">
+                  Uniform end-month discounting destroyed retail margins on household staples (maize flour, cooking oil, milk), which exhibited inelastic demand (<strong>&varepsilon; = &minus;0.42</strong>, <em>p</em> &lt; 0.001). Conversely, discretionary beverages and snacks responded strongly to promotions (<strong>&varepsilon; = &minus;1.85</strong>, <em>p</em> &lt; 0.001). Reallocating markdowns exclusively to elastic goods lifted projected net profit by <strong>+14.8%</strong> without increasing ad spend.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Chart 01 -->
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h4 class="font-bold text-sm text-execNavy-900">Price-Elasticity Net Profit Curve</h4>
+                  <span class="font-mono text-[10px] text-slate-500">SIMULATED BENCHMARK</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">Net profit index across price adjustments by SKU elasticity</p>
+                <div class="relative h-56 w-full">
+                  <canvas id="chartCase1"></canvas>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between font-mono text-xs">
+                <span class="text-slate-600">Staples: <strong class="text-execNavy-900">&varepsilon; = &minus;0.42</strong></span>
+                <span class="text-slate-600">Discretionary: <strong class="text-execEmerald-600">&varepsilon; = &minus;1.85</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Dataset & Variable Definitions -->
+          <details open class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <summary class="px-5 py-3.5 bg-slate-100/80 cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-execNavy-900 flex items-center justify-between">
+              <span>Dataset &amp; Variable Definitions (n = 1,200 Simulated SKU-Weeks)</span>
+              <span class="text-execAmber-700">Toggle Schema</span>
+            </summary>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                <thead class="bg-slate-50 font-mono text-xs text-slate-700 uppercase">
+                  <tr>
+                    <th class="px-4 py-2.5 text-left">Variable</th>
+                    <th class="px-4 py-2.5 text-left">Type</th>
+                    <th class="px-4 py-2.5 text-left">Econometric Definition</th>
+                    <th class="px-4 py-2.5 text-left">Simulated Distribution</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">log_qty</td>
+                    <td class="px-4 py-2.5 text-slate-600">Dependent (Continuous)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Natural logarithm of weekly physical SKU units sold</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">ln(110 – 4,900)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">log_price</td>
+                    <td class="px-4 py-2.5 text-slate-600">Predictor (Continuous)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Natural logarithm of net shelf selling price (KES)</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">ln(60 – 1,500)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">promo_flag</td>
+                    <td class="px-4 py-2.5 text-slate-600">Predictor (Binary 0/1)</td>
+                    <td class="px-4 py-2.5 text-slate-700">1 if SKU featured in weekly promotional flyer/end-cap; 0 otherwise</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">0 (72%) / 1 (28%)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">competitor_index</td>
+                    <td class="px-4 py-2.5 text-slate-600">Control (Ratio Index)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Ratio of rival supermarket basket price to client shelf price</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">0.86 – 1.15</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">category_type</td>
+                    <td class="px-4 py-2.5 text-slate-600">Moderator (Categorical)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Product tier: Essential Staples vs. Discretionary Impulse Goods</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">2 Factor Tiers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- CASE STUDY 02: SACCO & MICROFINANCE CREDIT DEFAULT SCORING -->
+      <article id="case-panel-2" class="case-panel hidden rounded-2xl border border-slate-200 bg-alabaster overflow-hidden shadow-sm mb-8">
+        <div class="bg-execNavy-900 text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-execAmber-600/25 border border-execAmber-500/50 text-execAmber-400 font-mono text-[11px] font-bold uppercase tracking-wider">
+                SIMULATED BENCHMARK DATASET &bull; ECONSTASTICIAN SAM
+              </span>
+              <span class="font-mono text-xs text-slate-400">Sector: SACCOs &amp; Microfinance Lending (n = 2,500 Loan Accounts)</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-white">
+              Case Study 02: SACCO &amp; Microfinance Credit Default Scoring
+            </h3>
+          </div>
+          <div class="flex items-center gap-4 bg-execNavy-800 px-4 py-3 rounded-xl border border-execNavy-700 shrink-0">
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-slate-400">Bad-Debt Cut</span>
+              <span class="font-mono font-bold text-2xl text-execEmerald-400">&minus;22.0%</span>
+            </div>
+            <div class="h-8 w-px bg-execNavy-700"></div>
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-slate-400">Model ROC-AUC</span>
+              <span class="font-mono font-bold text-lg text-white">0.84</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-execAmber-700 mb-1.5">Statistical Method: Binary Logit Credit Risk Regression</h4>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                  <div class="font-mono text-xs sm:text-sm text-execNavy-900 bg-alabaster px-3 py-2 rounded-lg border border-slate-200 overflow-x-auto">
+                    logit(P(default_90d<sub>i</sub> = 1)) = &alpha; + &beta;<sub>1</sub>dti_ratio<sub>i</sub> + &beta;<sub>2</sub>mpesa_volatility<sub>i</sub> + &beta;<sub>3</sub>tenure_months<sub>i</sub> + &beta;<sub>4</sub>guarantor_score<sub>i</sub>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Estimated on <strong>n = 2,500 simulated SACCO borrower accounts</strong> using maximum likelihood estimation, converting log-odds into transparent Odds Ratios (<code class="font-mono bg-slate-100 px-1 rounded">e<sup>&beta;</sup></code>) and validated via 5-fold cross-validation (<strong>ROC-AUC = 0.84</strong>).
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-execEmerald-50 border border-execEmerald-200 rounded-xl p-5">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-execEmerald-700 mb-1.5">Sample Findings &amp; Economic Decision</h4>
+                <p class="text-sm text-slate-800 leading-relaxed">
+                  High mobile-money cashflow volatility (<code class="font-mono bg-white px-1 rounded">mpesa_volatility</code>) and Debt-to-Income ratios exceeding <strong>42%</strong> emerged as the dominant default predictors (<em>p</em> &lt; 0.001), multiplying 90-day delinquency odds by <strong>3.4&times;</strong>. Implementing a pre-disbursement risk cutoff flagged high-risk applications early, reducing projected bad-debt write-offs by <strong>22.0%</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Chart 02 -->
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h4 class="font-bold text-sm text-execNavy-900">90-Day Default Probability by DTI &amp; Cashflow</h4>
+                  <span class="font-mono text-[10px] text-slate-500">SIMULATED BENCHMARK</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">Predicted default probability curve across Debt-to-Income tiers</p>
+                <div class="relative h-56 w-full">
+                  <canvas id="chartCase2"></canvas>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between font-mono text-xs">
+                <span class="text-slate-600">ROC-AUC: <strong class="text-execNavy-900">0.84</strong></span>
+                <span class="text-slate-600">Write-Off Drop: <strong class="text-execEmerald-600">&minus;22.0%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Dataset & Variable Definitions -->
+          <details open class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <summary class="px-5 py-3.5 bg-slate-100/80 cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-execNavy-900 flex items-center justify-between">
+              <span>Dataset &amp; Variable Definitions (n = 2,500 Simulated Loan Accounts)</span>
+              <span class="text-execAmber-700">Toggle Schema</span>
+            </summary>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                <thead class="bg-slate-50 font-mono text-xs text-slate-700 uppercase">
+                  <tr>
+                    <th class="px-4 py-2.5 text-left">Variable</th>
+                    <th class="px-4 py-2.5 text-left">Type</th>
+                    <th class="px-4 py-2.5 text-left">Econometric Definition</th>
+                    <th class="px-4 py-2.5 text-left">Simulated Distribution</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">default_90d</td>
+                    <td class="px-4 py-2.5 text-slate-600">Dependent (Binary 0/1)</td>
+                    <td class="px-4 py-2.5 text-slate-700">1 if borrower reached 90+ days past due (NPL); 0 if performing</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">0 (90.4%) / 1 (9.6%)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">dti_ratio</td>
+                    <td class="px-4 py-2.5 text-slate-600">Predictor (Continuous %)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Total monthly debt repayments divided by verified monthly net income</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">14.0% – 66.0%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">mpesa_volatility</td>
+                    <td class="px-4 py-2.5 text-slate-600">Predictor (Index 0–1.5)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Coefficient of variation (SD/Mean) of 6-month M-Pesa statement inflows</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">0.09 – 1.45</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">tenure_months</td>
+                    <td class="px-4 py-2.5 text-slate-600">Control (Discrete)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Loan repayment period in calendar months</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">6 – 36 months</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">guarantor_score</td>
+                    <td class="px-4 py-2.5 text-slate-600">Predictor (Score 1–100)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Composite SACCO deposit coverage and guarantor liquidity score</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">25 – 98 pts</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- CASE STUDY 03: AGRIBUSINESS COLD-CHAIN DEMAND FORECASTING -->
+      <article id="case-panel-3" class="case-panel hidden rounded-2xl border border-slate-200 bg-alabaster overflow-hidden shadow-sm mb-8">
+        <div class="bg-execNavy-900 text-white px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-execAmber-600/25 border border-execAmber-500/50 text-execAmber-400 font-mono text-[11px] font-bold uppercase tracking-wider">
+                SIMULATED BENCHMARK DATASET &bull; ECONSTASTICIAN SAM
+              </span>
+              <span class="font-mono text-xs text-slate-400">Sector: Agribusiness &amp; Cold-Chain Logistics (n = 156 Weekly Obs.)</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-white">
+              Case Study 03: Agribusiness Cold-Chain Demand Forecasting
+            </h3>
+          </div>
+          <div class="flex items-center gap-4 bg-execNavy-800 px-4 py-3 rounded-xl border border-execNavy-700 shrink-0">
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-slate-400">Spoilage Reduction</span>
+              <span class="font-mono font-bold text-2xl text-execEmerald-400">18% &rarr; 7.5%</span>
+            </div>
+            <div class="h-8 w-px bg-execNavy-700"></div>
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-slate-400">MAPE Error</span>
+              <span class="font-mono font-bold text-lg text-white">6.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-execAmber-700 mb-1.5">Statistical Method: SARIMAX Time-Series Forecasting</h4>
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                  <div class="font-mono text-xs sm:text-sm text-execNavy-900 bg-alabaster px-3 py-2 rounded-lg border border-slate-200 overflow-x-auto">
+                    SARIMAX(1,1,1)(1,1,1)<sub>52</sub> + &beta;<sub>1</sub>ambient_temp<sub>t</sub> + &beta;<sub>2</sub>fuel_index<sub>t</sub> + &beta;<sub>3</sub>holiday_dummy<sub>t</sub> + &phi;lag_demand<sub>t&minus;1</sub>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Estimated over <strong>n = 156 simulated weekly observations (3 years)</strong> following Augmented Dickey-Fuller (ADF) stationarity testing, exogenous weather/fuel regressor selection, and rolling out-of-sample cross-validation.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-execEmerald-50 border border-execEmerald-200 rounded-xl p-5">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-execEmerald-700 mb-1.5">Sample Findings &amp; Economic Decision</h4>
+                <p class="text-sm text-slate-800 leading-relaxed">
+                  Replacing static moving-average procurement with the SARIMAX forecasting engine cut Mean Absolute Percentage Error (MAPE) from <strong>24.5% down to 6.8%</strong>. Aligning cold-room intake with dynamic 2-week forecasts reduced post-harvest spoilage from <strong>18.0% to 7.5%</strong> while protecting peak-holiday fulfillment.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Chart 03 -->
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h4 class="font-bold text-sm text-execNavy-900">Actual vs. SARIMAX Weekly Demand (Kg)</h4>
+                  <span class="font-mono text-[10px] text-slate-500">SIMULATED BENCHMARK</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">10-week out-of-sample forecast validation</p>
+                <div class="relative h-56 w-full">
+                  <canvas id="chartCase3"></canvas>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between font-mono text-xs">
+                <span class="text-slate-600">Prior MAPE: <strong class="text-slate-800">24.5%</strong></span>
+                <span class="text-slate-600">SARIMAX MAPE: <strong class="text-execEmerald-600">6.8%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Dataset & Variable Definitions -->
+          <details open class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <summary class="px-5 py-3.5 bg-slate-100/80 cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-execNavy-900 flex items-center justify-between">
+              <span>Dataset &amp; Variable Definitions (n = 156 Simulated Weekly Observations)</span>
+              <span class="text-execAmber-700">Toggle Schema</span>
+            </summary>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                <thead class="bg-slate-50 font-mono text-xs text-slate-700 uppercase">
+                  <tr>
+                    <th class="px-4 py-2.5 text-left">Variable</th>
+                    <th class="px-4 py-2.5 text-left">Type</th>
+                    <th class="px-4 py-2.5 text-left">Econometric Definition</th>
+                    <th class="px-4 py-2.5 text-left">Simulated Distribution</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">weekly_demand_kg</td>
+                    <td class="px-4 py-2.5 text-slate-600">Dependent (Continuous)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Total weekly perishable produce volume dispatched (kg)</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">4,200 – 14,800 kg</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">ambient_temp</td>
+                    <td class="px-4 py-2.5 text-slate-600">Exogenous (Continuous)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Mean weekly regional daytime temperature (&deg;C) impacting shelf life</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">19.5&deg;C – 31.2&deg;C</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">fuel_index</td>
+                    <td class="px-4 py-2.5 text-slate-600">Exogenous (Index)</td>
+                    <td class="px-4 py-2.5 text-slate-700">EPRA diesel pump price index affecting cold-chain transport costs</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">100.0 – 134.5</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">holiday_dummy</td>
+                    <td class="px-4 py-2.5 text-slate-600">Exogenous (Binary 0/1)</td>
+                    <td class="px-4 py-2.5 text-slate-700">1 during Easter, December festive peak, and national holidays; 0 otherwise</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">0 (85%) / 1 (15%)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-bold text-execNavy-900">lag_demand</td>
+                    <td class="px-4 py-2.5 text-slate-600">Autoregressive (t&minus;1)</td>
+                    <td class="px-4 py-2.5 text-slate-700">Prior week's realized dispatch volume capturing momentum</td>
+                    <td class="px-4 py-2.5 font-mono text-slate-600">4,200 – 14,800 kg</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. PRODUCTIZED SERVICE PACKAGES (KES & USD DUAL DISPLAY) -->
+  <section id="packages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-execAmber-600">Transparent Advisory Tiers</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-execNavy-900 mt-1.5 tracking-tight">
+          Productized Service Packages
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Clear scope, fixed milestones, and transparent pricing for East African and international organizations.
+        </p>
+      </div>
+
+      <!-- Currency Toggle Pill -->
+      <div class="inline-flex items-center bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs self-start">
+        <button onclick="setCurrencyDisplay('BOTH')" id="curr-both" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold bg-execNavy-900 text-white transition-all">
+          KES + USD
+        </button>
+        <button onclick="setCurrencyDisplay('KES')" id="curr-kes" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold text-slate-600 hover:text-execNavy-900 transition-all">
+          KES Only
+        </button>
+        <button onclick="setCurrencyDisplay('USD')" id="curr-usd" class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold text-slate-600 hover:text-execNavy-900 transition-all">
+          USD Only
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+      <!-- Tier 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between shadow-xs hover:shadow-md transition-all">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">Tier 01 &bull; Diagnostic</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">5 – 7 Days</span>
+          </div>
+          <h3 class="font-serif font-bold text-2xl text-execNavy-900">Data Health &amp; Diagnostic Audit</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Rapid cleanup and economic audit of your existing spreadsheets, POS logs, or loan book to uncover immediate margin leaks.
+          </p>
+
+          <div class="my-6 py-4 border-y border-slate-200">
+            <div class="price-kes font-mono font-bold text-2xl text-execNavy-900">KES 25,000</div>
+            <div class="price-usd font-mono font-bold text-lg text-execAmber-700">USD $195</div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><span class="text-execEmerald-600 font-bold">&#10003;</span><span>Data cleaning, deduplication &amp; anomaly audit</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-execEmerald-600 font-bold">&#10003;</span><span>Descriptive economics &amp; margin breakdown</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-execEmerald-600 font-bold">&#10003;</span><span>Interactive KPI dashboard &amp; executive brief</span></li>
+          </ul>
+        </div>
+
+        <button onclick="preselectPackage('Tier 1: Data Health & Diagnostic Audit (KES 25,000 / $195)')" class="mt-8 w-full py-3.5 px-4 rounded-xl bg-alabaster hover:bg-slate-200/80 text-execNavy-900 font-bold text-sm border border-slate-300 transition-colors">
+          Select Package
+        </button>
+      </div>
+
+      <!-- Tier 2 (Most Popular) -->
+      <div class="bg-execNavy-900 text-white rounded-2xl border-2 border-execAmber-500 p-7 flex flex-col justify-between shadow-xl relative">
+        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-execAmber-600 text-white font-mono text-[11px] font-bold uppercase tracking-wider shadow">
+          Most Popular
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-execAmber-400">Tier 02 &bull; Core Modeling</span>
+            <span class="px-2.5 py-1 rounded-md bg-execNavy-800 text-slate-200 font-mono text-xs font-semibold border border-execNavy-700">2 – 3 Weeks</span>
+          </div>
+          <h3 class="font-serif font-bold text-2xl text-white">Econometric Decision Model</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Full bespoke pricing elasticity, credit risk scoring, or demand forecasting model built on your operational data.
+          </p>
+
+          <div class="my-6 py-4 border-y border-execNavy-700">
+            <div class="price-kes font-mono font-bold text-2xl text-white">KES 65,000</div>
+            <div class="price-usd font-mono font-bold text-lg text-execAmber-400">USD $495</div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5"><span class="text-execAmber-400 font-bold">&#10003;</span><span>Full pricing, credit risk, or demand forecasting model</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-execAmber-400 font-bold">&#10003;</span><span>Plug-and-play Excel / Web scenario simulator</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-execAmber-400 font-bold">&#10003;</span><span>Boardroom presentation &amp; staff handover training</span></li>
+          </ul>
+        </div>
+
+        <button onclick="preselectPackage('Tier 2: Econometric Decision Model (KES 65,000 / $495)')" class="mt-8 w-full py-3.5 px-4 rounded-xl bg-execAmber-600 hover:bg-execAmber-500 text-white font-bold text-sm shadow-lg transition-colors">
+          Select Package
+        </button>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between shadow-xs hover:shadow-md transition-all">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-execEmerald-700">Tier 03 &bull; Retainer</span>
+            <span class="px-2.5 py-1 rounded-md bg-execEmerald-50 text-execEmerald-700 border border-execEmerald-200 font-mono text-xs font-semibold">Monthly</span>
+          </div>
+          <h3 class="font-serif font-bold text-2xl text-execNavy-900">Fractional Econometrician Retainer</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Dedicated on-call economic &amp; statistical advisory without the fixed overhead of a full-time senior hire.
+          </p>
+
+          <div class="my-6 py-4 border-y border-slate-200">
+            <div class="price-kes font-mono font-bold text-2xl text-execNavy-900">KES 110,000 / mo</div>
+            <div class="price-usd font-mono font-bold text-lg text-execAmber-700">USD $850 / mo</div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><span class="text-execEmerald-600 font-bold">&#10003;</span><span>Ongoing monthly demand &amp; cashflow forecasting</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-execEmerald-600 font-bold">&#10003;</span><span>A/B pricing &amp; promotional campaign ROI evaluation</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-execEmerald-600 font-bold">&#10003;</span><span>Priority executive decision support &amp; monthly brief</span></li>
+          </ul>
+        </div>
+
+        <button onclick="preselectPackage('Tier 3: Fractional Econometrician Retainer (KES 110,000/mo / $850/mo)')" class="mt-8 w-full py-3.5 px-4 rounded-xl bg-alabaster hover:bg-slate-200/80 text-execNavy-900 font-bold text-sm border border-slate-300 transition-colors">
+          Select Package
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE PROJECT SCOPE & ROI ESTIMATOR -->
+  <section id="estimator" class="bg-white border-y border-slate-200 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-execAmber-600">Interactive Scope Builder</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-execNavy-900 mt-1.5 tracking-tight">
+          Project Scope &amp; Econometric Method Estimator
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Select your organization's sector, current data readiness, and strategic objective to see the recommended statistical architecture and starting investment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Input Controls -->
+        <div class="lg:col-span-7 bg-alabaster border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+          <div>
+            <label for="estSector" class="block font-mono text-xs font-bold uppercase tracking-wider text-execNavy-900 mb-2">
+              1. Organization Sector
+            </label>
+            <select id="estSector" onchange="updateScopeEstimator()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-execNavy-900 focus:outline-none focus:ring-2 focus:ring-execAmber-500">
+              <option value="retail">Retail, FMCG &amp; Supermarkets</option>
+              <option value="sacco">SACCO, Microfinance &amp; Digital Lending</option>
+              <option value="agri">Agribusiness, Cold-Chain &amp; Supply Chain</option>
+              <option value="ngo">NGO, Policy &amp; Development Evaluation</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="estData" class="block font-mono text-xs font-bold uppercase tracking-wider text-execNavy-900 mb-2">
+              2. Current Data Readiness Level
+            </label>
+            <select id="estData" onchange="updateScopeEstimator()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-execNavy-900 focus:outline-none focus:ring-2 focus:ring-execAmber-500">
+              <option value="clean">Structured ERP / POS / Loan Database (Ready for Modeling)</option>
+              <option value="messy">Multiple Excel Sheets / Raw M-Pesa Logs (Needs Cleaning First)</option>
+              <option value="early">Early-Stage / Minimal Records (Needs Baseline Audit &amp; Tracking Setup)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="estGoal" class="block font-mono text-xs font-bold uppercase tracking-wider text-execNavy-900 mb-2">
+              3. Primary Commercial or Policy Goal
+            </label>
+            <select id="estGoal" onchange="updateScopeEstimator()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-execNavy-900 focus:outline-none focus:ring-2 focus:ring-execAmber-500">
+              <option value="pricing">Optimize Product Pricing &amp; Promotional Margins</option>
+              <option value="risk">Reduce Loan Default Rates &amp; Portfolio at Risk (PAR)</option>
+              <option value="forecast">Forecast Seasonal Demand &amp; Cut Inventory Spoilage</option>
+              <option value="impact">Measure Program Impact / Ongoing Executive Decision Support</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Recommendation Output -->
+        <div class="lg:col-span-5 bg-execNavy-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl border border-execNavy-700">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between border-b border-execNavy-700 pb-3">
+              <span class="font-mono text-xs uppercase tracking-wider text-execAmber-400">Recommended Blueprint</span>
+              <span class="font-mono text-xs text-slate-400">ECONSTASTICIAN SAM</span>
+            </div>
+
+            <div>
+              <span class="block font-mono text-[11px] uppercase text-slate-400">Recommended Econometric Method</span>
+              <div id="outMethod" class="font-serif font-bold text-xl text-white mt-1">
+                Log-Log Price Elasticity &amp; Margin Simulation
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="bg-execNavy-800 border border-execNavy-700 rounded-xl p-3.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">Estimated Timeline</span>
+                <div id="outTimeline" class="font-mono font-bold text-base text-execEmerald-400 mt-1">2 – 3 Weeks</div>
+              </div>
+              <div class="bg-execNavy-800 border border-execNavy-700 rounded-xl p-3.5">
+                <span class="block font-mono text-[10px] uppercase text-slate-400">Starting Investment</span>
+                <div id="outPrice" class="font-mono font-bold text-base text-execAmber-400 mt-1">KES 65,000 ($495)</div>
+              </div>
+            </div>
+
+            <div class="bg-execNavy-800/70 border border-execNavy-700 rounded-xl p-4">
+              <span class="block font-mono text-[10px] uppercase text-slate-400 mb-1">Key Deliverable &amp; Expected Impact</span>
+              <p id="outDeliverable" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                SKU-level elasticity matrix, promotional ROI simulator in Excel, and boardroom margin roadmap.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="applyEstimatorToForm()" class="mt-6 w-full py-3.5 px-5 rounded-xl bg-execAmber-600 hover:bg-execAmber-500 text-white font-bold text-sm shadow-lg transition-all">
+            Send This Scope to Sam &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OFFICIAL CONTACT & DIRECT CONSULTATION SECTION (WITH INLINE OWNER EDITOR) -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Left Column: Direct Credentials + Owner Setup Panel -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-execAmber-600">Direct Advisory Desk</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-4xl text-execNavy-900 mt-1.5 tracking-tight">
+            Schedule a Consultation With ECONSTASTICIAN SAM
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+            Ready to audit your operational records or scope a custom econometric model? Send a direct inquiry via WhatsApp or Email below.
+          </p>
+        </div>
+
+        <!-- Official Credentials Card -->
+        <div class="bg-execNavy-900 text-white rounded-2xl p-6 space-y-4 shadow-lg border border-execNavy-700">
+          <div class="flex items-center justify-between border-b border-execNavy-700 pb-3">
+            <div>
+              <div class="font-extrabold text-base text-white">ECONSTASTICIAN SAM</div>
+              <div class="font-mono text-[11px] text-execAmber-400">Data. Economics. Decisions.</div>
+            </div>
+            <button onclick="toggleOwnerEditor()" class="px-2.5 py-1 rounded-lg bg-execNavy-800 hover:bg-execNavy-700 border border-slate-600 font-mono text-[11px] text-slate-200 transition-colors">
+              Edit Owner Info
+            </button>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slate-400">WhatsApp / Phone:</span>
+              <span id="displayPhone" contenteditable="true" onblur="syncOwnerFieldsFromInline()" class="font-mono font-semibold text-execEmerald-400 focus:outline-none focus:ring-1 focus:ring-execAmber-500 rounded px-1">+254 700 000 000</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slate-400">Direct Email:</span>
+              <span id="displayEmail" contenteditable="true" onblur="syncOwnerFieldsFromInline()" class="font-mono font-semibold text-white focus:outline-none focus:ring-1 focus:ring-execAmber-500 rounded px-1">sam@econstatistician.co.ke</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slate-400">LinkedIn:</span>
+              <span id="displayLinkedin" contenteditable="true" onblur="syncOwnerFieldsFromInline()" class="font-mono font-semibold text-execAmber-400 focus:outline-none focus:ring-1 focus:ring-execAmber-500 rounded px-1">linkedin.com/in/econstatistician-sam</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slate-400">Base Location:</span>
+              <span id="displayLocation" contenteditable="true" onblur="syncOwnerFieldsFromInline()" class="font-mono font-semibold text-slate-200 focus:outline-none focus:ring-1 focus:ring-execAmber-500 rounded px-1">Nairobi, Kenya (Global Remote)</span>
+            </div>
+          </div>
+
+          <!-- Expandable Owner Setup Drawer -->
+          <div id="ownerSetupPanel" class="hidden pt-4 border-t border-execNavy-700 space-y-3">
+            <p class="text-xs text-slate-300">
+              <strong>Owner Setup:</strong> Update your live WhatsApp number (with country code, e.g., <code class="font-mono text-execAmber-400">254712345678</code>), email, and LinkedIn below so client buttons route directly to you:
+            </p>
+            <div class="grid grid-cols-1 gap-2.5 text-xs">
+              <input type="text" id="ownerPhoneInput" value="+254 700 000 000" placeholder="WhatsApp Phone (+254...)" class="w-full rounded-lg bg-execNavy-800 border border-slate-600 px-3 py-2 font-mono text-white" />
+              <input type="email" id="ownerEmailInput" value="sam@econstatistician.co.ke" placeholder="Official Email" class="w-full rounded-lg bg-execNavy-800 border border-slate-600 px-3 py-2 font-mono text-white" />
+              <input type="text" id="ownerLinkedinInput" value="linkedin.com/in/econstatistician-sam" placeholder="LinkedIn URL" class="w-full rounded-lg bg-execNavy-800 border border-slate-600 px-3 py-2 font-mono text-white" />
+              <input type="text" id="ownerLocationInput" value="Nairobi, Kenya (Global Remote)" placeholder="Location" class="w-full rounded-lg bg-execNavy-800 border border-slate-600 px-3 py-2 font-mono text-white" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button onclick="saveOwnerSettings()" class="flex-1 py-2 px-3 rounded-lg bg-execEmerald-600 hover:bg-execEmerald-500 text-white font-mono text-xs font-bold">
+                Apply to Page
+              </button>
+              <button onclick="copyOwnerConfigSummary()" class="py-2 px-3 rounded-lg bg-execNavy-800 hover:bg-execNavy-700 border border-slate-600 text-white font-mono text-xs">
+                Copy Bio &amp; Links
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Client Inquiry Form (Routes to WhatsApp or Email) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h3 class="font-serif font-bold text-xl sm:text-2xl text-execNavy-900 mb-1">
+          Client Consultation &amp; Audit Request
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 mb-6">
+          Complete the brief below to launch a pre-formatted consultation message directly via WhatsApp or Email.
+        </p>
+
+        <form id="consultationForm" onsubmit="event.preventDefault(); launchWhatsAppInquiry();" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientName" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">Your Full Name *</label>
+              <input type="text" id="clientName" required placeholder="e.g., Grace Mwangi" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-execAmber-500" />
+            </div>
+            <div>
+              <label for="clientOrg" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">Company / SACCO / NGO *</label>
+              <input type="text" id="clientOrg" required placeholder="e.g., Rift Valley Growers Ltd" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-execAmber-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientContact" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">Your Email or Phone *</label>
+              <input type="text" id="clientContact" required placeholder="e.g., grace@company.co.ke" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-execAmber-500" />
+            </div>
+            <div>
+              <label for="clientPackage" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">Interested Package</label>
+              <select id="clientPackage" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-execAmber-500">
+                <option value="Tier 1: Data Health & Diagnostic Audit (KES 25,000 / $195)">Tier 1: Data Health &amp; Diagnostic Audit</option>
+                <option value="Tier 2: Econometric Decision Model (KES 65,000 / $495)" selected>Tier 2: Econometric Decision Model</option>
+                <option value="Tier 3: Fractional Econometrician Retainer (KES 110,000/mo / $850/mo)">Tier 3: Fractional Econometrician Retainer</option>
+                <option value="Custom Enterprise / NGO Engagement">Custom Enterprise / NGO Engagement</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="clientBrief" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">Decision Challenge or Dataset Overview *</label>
+            <textarea id="clientBrief" rows="4" required placeholder="Briefly describe your business question (e.g., pricing margins, loan default scoring, demand forecasting) and what records you currently hold..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-execAmber-500"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 py-3.5 px-5 rounded-xl bg-execEmerald-600 hover:bg-execEmerald-500 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <span>Send via WhatsApp to Sam</span>
+            </button>
+
+            <button type="button" onclick="launchEmailInquiry()" class="flex-1 py-3.5 px-5 rounded-xl bg-execNavy-900 hover:bg-execNavy-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <span>Send via Email Client</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE FOOTER -->
+  <footer class="bg-execNavy-950 text-slate-400 border-t border-execNavy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-sans font-extrabold text-lg text-white tracking-tight">
+          ECONSTASTICIAN SAM
+        </div>
+        <div class="font-mono text-xs text-execAmber-500 mt-0.5">
+          Data. Economics. Decisions.
+        </div>
+        <p class="text-xs text-slate-500 mt-2 max-w-md">
+          Applied Econometrics, Credit Risk Scoring &amp; Demand Forecasting Advisory serving Kenya, East Africa, and global partners.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 text-xs font-semibold text-slate-300">
+        <a href="#approach" class="hover:text-white">Approach</a>
+        <a href="#case-studies" class="hover:text-white">Case Studies</a>
+        <a href="#packages" class="hover:text-white">Packages</a>
+        <a href="#estimator" class="hover:text-white">Scope Estimator</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-execNavy-900 py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+      <span>&copy; 2026 ECONSTASTICIAN SAM. All Rights Reserved.</span>
+      <span>Case study datasets are explicitly labeled simulated benchmarks for methodological transparency.</span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: CHARTS, INTERACTIVITY & ROUTING -->
+  <script>
+    // Global Consultant Contact State
+    const consultantState = {
+      phone: '+254 700 000 000',
+      email: 'sam@econstatistician.co.ke',
+      linkedin: 'linkedin.com/in/econstatistician-sam',
+      location: 'Nairobi, Kenya (Global Remote)'
+    };
+
+    // Toast Feedback Helper (No alert() dialogs)
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      banner.classList.remove('translate-y-24', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        banner.classList.remove('translate-y-0', 'opacity-100');
+        banner.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Case Study Tab Switcher
+    function switchCaseStudy(num) {
+      const expandAllCheckbox = document.getElementById('expandAllCases');
+      if (expandAllCheckbox && expandAllCheckbox.checked) {
+        expandAllCheckbox.checked = false;
+      }
+
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById(`case-panel-${i}`);
+        const tab = document.getElementById(`case-tab-${i}`);
+        if (i === num) {
+          panel.classList.remove('hidden');
+          tab.classList.add('bg-execNavy-900', 'text-white', 'shadow-xs');
+          tab.classList.remove('text-slate-700');
+        } else {
+          panel.classList.add('hidden');
+          tab.classList.remove('bg-execNavy-900', 'text-white', 'shadow-xs');
+          tab.classList.add('text-slate-700');
+        }
+      }
+    }
+
+    // Expand All 3 Case Studies Simultaneously
+    function toggleExpandAllCases(expand) {
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById(`case-panel-${i}`);
+        const tab = document.getElementById(`case-tab-${i}`);
+        if (expand) {
+          panel.classList.remove('hidden');
+          tab.classList.remove('bg-execNavy-900', 'text-white', 'shadow-xs');
+          tab.classList.add('text-slate-700');
+        } else {
+          switchCaseStudy(1);
+        }
+      }
+    }
+
+    // Currency Display Switcher (KES + USD / KES / USD)
+    function setCurrencyDisplay(mode) {
+      const btnBoth = document.getElementById('curr-both');
+      const btnKes = document.getElementById('curr-kes');
+      const btnUsd = document.getElementById('curr-usd');
+      const kesEls = document.querySelectorAll('.price-kes');
+      const usdEls = document.querySelectorAll('.price-usd');
+
+      [btnBoth, btnKes, btnUsd].forEach(b => {
+        b.classList.remove('bg-execNavy-900', 'text-white');
+        b.classList.add('text-slate-600');
+      });
+
+      if (mode === 'BOTH') {
+        btnBoth.classList.add('bg-execNavy-900', 'text-white');
+        btnBoth.classList.remove('text-slate-600');
+        kesEls.forEach(el => el.classList.remove('hidden'));
+        usdEls.forEach(el => el.classList.remove('hidden'));
+      } else if (mode === 'KES') {
+        btnKes.classList.add('bg-execNavy-900', 'text-white');
+        btnKes.classList.remove('text-slate-600');
+        kesEls.forEach(el => el.classList.remove('hidden'));
+        usdEls.forEach(el => el.classList.add('hidden'));
+      } else {
+        btnUsd.classList.add('bg-execNavy-900', 'text-white');
+        btnUsd.classList.remove('text-slate-600');
+        kesEls.forEach(el => el.classList.add('hidden'));
+        usdEls.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    // Preselect Package & Smooth Scroll to Contact
+    function preselectPackage(packageLabel) {
+      const select = document.getElementById('clientPackage');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.includes(packageLabel.split('(')[0].trim())) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      const contactEl = document.getElementById('contact');
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+      showToast('Package selected in consultation form below');
+    }
+
+    // Interactive Scope & ROI Estimator Logic
+    function updateScopeEstimator() {
+      const sector = document.getElementById('estSector').value;
+      const data = document.getElementById('estData').value;
+      const goal = document.getElementById('estGoal').value;
+
+      let method = 'Log-Log Price Elasticity & Margin Simulation';
+      let timeline = '2 – 3 Weeks';
+      let price = 'KES 65,000 ($495)';
+      let deliverable = 'SKU-level elasticity matrix, promotional ROI simulator in Excel, and boardroom margin roadmap.';
+
+      if (goal === 'risk' || sector === 'sacco') {
+        method = 'Binary Logit Credit Default Scoring (ROC-AUC Calibrated)';
+        deliverable = 'Borrower risk scorecard (DTI & M-Pesa volatility thresholds), PAR reduction simulation, and underwriting rules.';
+      } else if (goal === 'forecast' || sector === 'agri') {
+        method = 'SARIMAX Seasonal Time-Series Forecasting Engine';
+        deliverable = 'Automated 14-to-30 day demand forecast model, dynamic safety-stock buffers, and spoilage reduction plan.';
+      } else if (goal === 'impact' || sector === 'ngo') {
+        method = 'Difference-in-Differences (DiD) / Fractional Advisory';
+        timeline = 'Monthly / Custom';
+        price = 'KES 110,000/mo ($850/mo)';
+        deliverable = 'Causal program evaluation, A/B test validation, and monthly executive economic outlook briefs.';
+      }
+
+      if (data === 'early') {
+        method = 'Data Health Audit + Baseline Econometric Architecture';
+        timeline = '5 – 7 Days (Phase 1)';
+        price = 'KES 25,000 ($195)';
+        deliverable = 'Full record audit, standardized KPI tracking template, and 5-page Strategic Action Memo.';
+      } else if (data === 'messy' && goal !== 'impact') {
+        timeline = '3 Weeks (Includes Data Cleaning)';
+      }
+
+      document.getElementById('outMethod').textContent = method;
+      document.getElementById('outTimeline').textContent = timeline;
+      document.getElementById('outPrice').textContent = price;
+      document.getElementById('outDeliverable').textContent = deliverable;
+    }
+
+    function applyEstimatorToForm() {
+      const method = document.getElementById('outMethod').textContent;
+      const timeline = document.getElementById('outTimeline').textContent;
+      const price = document.getElementById('outPrice').textContent;
+      const briefField = document.getElementById('clientBrief');
+
+      briefField.value = `Hello ECONSTASTICIAN SAM, I used your Scope Estimator and would like to discuss:\n- Recommended Method: ${method}\n- Estimated Timeline: ${timeline}\n- Starting Tier: ${price}\n\nOur specific context: `;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      briefField.focus();
+      showToast('Scope blueprint loaded into inquiry form');
+    }
+
+    // Owner Credentials Inline & Drawer Synchronization
+    function toggleOwnerEditor() {
+      const panel = document.getElementById('ownerSetupPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    function syncOwnerFieldsFromInline() {
+      consultantState.phone = document.getElementById('displayPhone').innerText.trim();
+      consultantState.email = document.getElementById('displayEmail').innerText.trim();
+      consultantState.linkedin = document.getElementById('displayLinkedin').innerText.trim();
+      consultantState.location = document.getElementById('displayLocation').innerText.trim();
+
+      document.getElementById('ownerPhoneInput').value = consultantState.phone;
+      document.getElementById('ownerEmailInput').value = consultantState.email;
+      document.getElementById('ownerLinkedinInput').value = consultantState.linkedin;
+      document.getElementById('ownerLocationInput').value = consultantState.location;
+    }
+
+    function saveOwnerSettings() {
+      consultantState.phone = document.getElementById('ownerPhoneInput').value.trim() || consultantState.phone;
+      consultantState.email = document.getElementById('ownerEmailInput').value.trim() || consultantState.email;
+      consultantState.linkedin = document.getElementById('ownerLinkedinInput').value.trim() || consultantState.linkedin;
+      consultantState.location = document.getElementById('ownerLocationInput').value.trim() || consultantState.location;
+
+      document.getElementById('displayPhone').textContent = consultantState.phone;
+      document.getElementById('displayEmail').textContent = consultantState.email;
+      document.getElementById('displayLinkedin').textContent = consultantState.linkedin;
+      document.getElementById('displayLocation').textContent = consultantState.location;
+
+      showToast('ECONSTASTICIAN SAM contact details updated');
+    }
+
+    function copyOwnerConfigSummary() {
+      const summary = `ECONSTASTICIAN SAM — Data. Economics. Decisions.\nWhatsApp/Phone: ${consultantState.phone}\nEmail: ${consultantState.email}\nLinkedIn: ${consultantState.linkedin}\nLocation: ${consultantState.location}`;
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Official contact card copied to clipboard');
+      } catch (e) {
+        showToast('Press Ctrl+C to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Direct WhatsApp & Email Routing
+    function getSanitizedWhatsAppNumber() {
+      syncOwnerFieldsFromInline();
+      const digits = consultantState.phone.replace(/\D/g, '');
+      return digits.length >= 9 ? digits : '254700000000';
+    }
+
+    function triggerDirectWhatsAppQuick(e) {
+      e.preventDefault();
+      const waNum = getSanitizedWhatsAppNumber();
+      const msg = encodeURIComponent('Hello ECONSTASTICIAN SAM, I visited your official website and would like to schedule a consultation.');
+      window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function launchWhatsAppInquiry() {
+      const name = document.getElementById('clientName').value.trim();
+      const org = document.getElementById('clientOrg').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const pkg = document.getElementById('clientPackage').value;
+      const brief = document.getElementById('clientBrief').value.trim();
+
+      const waNum = getSanitizedWhatsAppNumber();
+      const text = `Hello ECONSTASTICIAN SAM — Data. Economics. Decisions.\n\n*New Client Consultation Request*\n• Name: ${name}\n• Organization: ${org}\n• Contact: ${contact}\n• Package: ${pkg}\n• Brief: ${brief}`;
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      showToast('Opening WhatsApp consultation message...');
+    }
+
+    function launchEmailInquiry() {
+      syncOwnerFieldsFromInline();
+      const name = document.getElementById('clientName').value.trim() || 'Prospective Client';
+      const org = document.getElementById('clientOrg').value.trim() || 'Organization';
+      const contact = document.getElementById('clientContact').value.trim() || '';
+      const pkg = document.getElementById('clientPackage').value;
+      const brief = document.getElementById('clientBrief').value.trim() || 'Requesting an introductory consultation.';
+
+      const subject = encodeURIComponent(`Consultation Request: ${org} — ECONSTASTICIAN SAM`);
+      const body = encodeURIComponent(`Dear ECONSTASTICIAN SAM,\n\nName: ${name}\nOrganization: ${org}\nContact: ${contact}\nInterested Package: ${pkg}\n\nDecision Challenge / Brief:\n${brief}\n\nBest regards,\n${name}`);
+      window.location.href = `mailto:${consultantState.email}?subject=${subject}&body=${body}`;
+      showToast('Opening your email client...');
+    }
+
+    // Initialize Chart.js Visualizations on Load
+    window.addEventListener('load', () => {
+      Chart.defaults.font.family = "'Plus Jakarta Sans', 'Inter', sans-serif";
+      Chart.defaults.color = '#475569';
+
+      // Chart 1: Price-Elasticity Net Profit Curve
+      const ctx1 = document.getElementById('chartCase1');
+      if (ctx1) {
+        new Chart(ctx1, {
+          type: 'line',
+          data: {
+            labels: ['-20% Price', '-10% Price', 'Baseline', '+10% Price', '+20% Price'],
+            datasets: [
+              {
+                label: 'Discretionary Goods (ε = -1.85)',
+                data: [114.8, 108.5, 100, 91.2, 82.0],
+                borderColor: '#059669',
+                backgroundColor: 'rgba(5, 150, 105, 0.12)',
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4
+              },
+              {
+                label: 'Household Staples (ε = -0.42)',
+                data: [86.4, 93.1, 100, 105.8, 110.2],
+                borderColor: '#0B192C',
+                borderDash: [5, 4],
+                borderWidth: 2.5,
+                tension: 0.35,
+                pointRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+            },
+            scales: {
+              y: {
+                title: { display: true, text: 'Net Profit Index (Base = 100)', font: { size: 10 } },
+                grid: { color: '#E2E8F0' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      // Chart 2: SACCO Credit Default Probability Drivers
+      const ctx2 = document.getElementById('chartCase2');
+      if (ctx2) {
+        new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: ['DTI < 30%', 'DTI 30–42%', 'DTI > 42% (Low Vol)', 'DTI > 42% + High M-Pesa Vol'],
+            datasets: [
+              {
+                label: 'Predicted 90-Day Default Probability (%)',
+                data: [3.2, 6.8, 14.5, 28.4],
+                backgroundColor: ['#059669', '#0B192C', '#D97706', '#B45309'],
+                borderRadius: 8,
+                barThickness: 32
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: { display: true, text: 'Default Probability (%)', font: { size: 10 } },
+                grid: { color: '#E2E8F0' }
+              },
+              x: {
+                ticks: { font: { size: 10 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      // Chart 3: Cold-Chain Actual vs SARIMAX Forecast
+      const ctx3 = document.getElementById('chartCase3');
+      if (ctx3) {
+        new Chart(ctx3, {
+          type: 'line',
+          data: {
+            labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4 (Holiday)', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8'],
+            datasets: [
+              {
+                label: 'Actual Demand (Kg)',
+                data: [7800, 8150, 8600, 13900, 12400, 7600, 7950, 8850],
+                borderColor: '#0B192C',
+                borderWidth: 2.5,
+                tension: 0.25,
+                pointRadius: 3.5
+              },
+              {
+                label: 'SARIMAX Forecast (Kg)',
+                data: [7920, 8080, 8490, 13450, 12100, 7750, 8020, 8710],
+                borderColor: '#D97706',
+                backgroundColor: 'rgba(217, 119, 6, 0.14)',
+                borderDash: [4, 3],
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.25,
+                pointRadius: 3.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+            },
+            scales: {
+              y: {
+                title: { display: true, text: 'Weekly Volume (Kg)', font: { size: 10 } },
+                grid: { color: '#E2E8F0' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
